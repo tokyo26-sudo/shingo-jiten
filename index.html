@@ -699,7 +699,9 @@ function pvZoom(cx, cy, f) {
 }
 function pvShow(k, side) {
   k = Math.max(1, Math.min(KOMA_N, k)); pv.k = k;
-  const im = $('pvImg'), mk = $('pvMark'), src = 'koma/' + pad4(k) + '.jpg';
+  const im = $('pvImg'), mk = $('pvMark');
+  const srcs = ['https://dl.ndl.go.jp/api/iiif/915248/R' + String(k).padStart(7, '0') + '/full/full/0/default.jpg', 'koma/' + pad4(k) + '.jpg'];
+  let si = 0;
   $('pvT').textContent = komaText(k);
   $('pvNdl').href = 'https://dl.ndl.go.jp/pid/915248/1/' + k;
   $('pvPrev').disabled = k <= 1; $('pvNext').disabled = k >= KOMA_N;
@@ -707,8 +709,13 @@ function pvShow(k, side) {
   const mark = pv.side && pv.side.k === k ? pv.side.s : null;
   mk.style.display = mark ? 'block' : 'none'; if (mark) { mk.style.left = mark === 'R' ? '51%' : '3%'; }
   im.onload = () => { im.style.visibility = ''; pvFit($('pvStage').clientWidth < 700 ? (mark || 'R') : 'all'); };
-  im.onerror = () => { $('pvErr').hidden = false; $('pvErr').innerHTML = '画像が見つかりません（' + esc(src) + '）。<br>index.html と同じ場所に koma フォルダ（0001.jpg〜0216.jpg）を置くと見られます。<br>「国会図書館で見る」からも同じコマを開けます。'; };
-  im.src = src;
+  im.onerror = () => {
+    if (++si < srcs.length) { im.src = srcs[si]; return; }
+    $('pvErr').hidden = false; $('pvErr').innerHTML = '画像を読みこめませんでした。<br>国立国会図書館のサーバーが混んでいるか、止まっているのかもしれません。<br>少し待ってからもう一度開くか、「国会図書館で見る」から同じコマを開いてください。';
+  };
+  $('pvErr').hidden = true; $('pvT').textContent = komaText(k) + '　読みこみ中…';
+  im.addEventListener('load', () => { $('pvT').textContent = komaText(k); }, {once: true});
+  im.src = srcs[0];
 }
 function openPV(k, side, note) {
   pv.side = side ? {k, s: side} : null;
