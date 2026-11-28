@@ -175,7 +175,37 @@ body.view .edonly{display:none!important}
 #book{cursor:grab;user-select:none;-webkit-user-select:none}#book.drag{cursor:grabbing;scroll-snap-type:none}
 .kh{margin:0 .9em 0 1.3em;break-inside:avoid}
 .kh span{display:inline-block;border:1.5px solid var(--ink);padding:.25em .18em;font:700 calc(var(--hs)*1.05em)/1 var(--hf)}
+/* ---- 横組み ---- */
+body.yoko #wrap{flex-direction:row-reverse}
+body.yoko #tsume button{border-radius:9px 0 0 9px}
+body.yoko #book{display:block;direction:ltr;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;cursor:auto;user-select:text;-webkit-user-select:text;position:relative;padding:14px 18px 40px;--pt:14px}
+.ysheet{max-width:46em;margin:0 auto;background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18);padding:1.6em 2.4em 2.4em;font-family:var(--bf);font-size:var(--fs);line-height:1.75}
+.ysec{padding:1.2em 0 2.2em;border-bottom:1px solid var(--rule);margin-bottom:1.6em}
+.ytob{height:min(78vh,640px);padding:0 0 1.2em}
+.ytob .tobira{height:100%}
+.yjo h2{font:700 1.7em/1 var(--hf);text-align:center;letter-spacing:.4em;margin:.4em 0 1.1em;text-indent:.4em}
+.yjo p{margin:0 0 .5em;text-indent:1em;text-align:justify}.yjo p.first{text-indent:0}
+.yjo .sig{text-align:right;letter-spacing:.6em;font-weight:700;margin-top:1em}
+.ygrp{margin-bottom:1.4em}
+.ykh{position:sticky;top:calc(-1*var(--pt,0px));z-index:2;background:var(--paper);margin:0 -2.4em .7em;padding:.45em 2.4em;border-bottom:1px solid var(--ink);font-size:1em;font-weight:400}
+.ykh span{display:inline-block;border:1.5px solid var(--ink);padding:.2em .3em;font:700 calc(var(--hs)*1.05em)/1 var(--hf)}
+.yoko .e{margin:0 0 .45em;padding-left:1em;text-indent:-1em}
+.yoko .t{margin:0 0 0 .3em}
+.yok{display:flex;justify-content:center;overflow:hidden}
+.okbox.r2l{writing-mode:horizontal-tb;height:auto;width:max-content;flex:none;max-width:none;padding:1.3em 1.6em;gap:.55em 0;line-height:1.5}
+.okbox.r2l,.okbox.r2l *{direction:rtl;unicode-bidi:bidi-override}
+.okbox.r2l .tcy{direction:ltr;unicode-bidi:isolate;text-combine-upright:none}
+.okbox.r2l .fuk{margin:0;padding:.2em .7em;line-height:1.5}
+.okbox.r2l .ttl{margin:0}.okbox.r2l .wari{margin:0 .15em}
+.okbox.r2l .tbl{margin:0;padding:.5em .9em;gap:.2em 0;align-self:stretch}
+.okbox.r2l .hk{margin:.2em 0 0}.okbox.r2l .ad{white-space:nowrap}
+.yab{height:auto;overflow:visible;padding:.4em 0 0}
+.yoko .card{writing-mode:horizontal-tb;padding:30px 36px calc(30px + 2.4em);line-height:1.8}
+.yoko .card .ch{margin:0 0 .35em}.yoko .card .cx{margin:0 0 .5em}.yoko .card .ct{margin:0}
+.yoko .card .cs{left:36px;right:36px;top:auto;bottom:16px;padding:.45em 0 0;border-right:0;border-top:1px solid var(--rule)}
+@media(orientation:portrait){.yoko .card{padding:22px 24px calc(22px + 2.4em)}.yoko .card .cs{left:24px;right:24px;bottom:12px}}
 @media(max-width:600px){
+.ysheet{padding:1em 1.1em 1.6em}.ykh{margin:0 -1.1em .6em;padding:.4em 1.1em}body.yoko #book{padding:8px 8px 30px;--pt:8px}
 .bar{padding:6px 8px;gap:6px}.bar h1{font-size:16px;flex:1;margin:0}.bar h1 small{display:none}
 .mob{display:flex}.mob button{min-width:44px}
 .bar .srch,.bar .opt{display:none;width:100%}.bar.sopen .srch,.bar.open .opt{display:flex}
@@ -252,7 +282,8 @@ body.view .edonly{display:none!important}
     <label for="sFs">本文の文字の大きさ</label><div class="rng"><input type="range" id="sFs" min="11" max="26" step="1"><output id="oFs"></output></div>
     <label for="sHs">見出し語の大きさ（本文の何倍か）</label><div class="rng"><input type="range" id="sHs" min="1" max="1.8" step="0.05"><output id="oHs"></output></div>
     <label>紙と文字の色</label><div class="sw" id="sCs"></div>
-    <label for="sCols">段組み</label><select id="sCols"><option value="1">一段</option><option value="2">二段</option><option value="3">三段</option></select><p class="note" id="colsNote" hidden>スマホなど幅のせまい画面では一段だけになります。</p>
+    <label for="sDir">組み方</label><select id="sDir"><option value="v">縦組み（右から左へめくる）</option><option value="h">横組み（上から下へ読む）</option></select>
+    <label for="sCols">段組み</label><select id="sCols"><option value="1">一段</option><option value="2">二段</option><option value="3">三段</option></select><p class="note" id="colsNote" hidden></p>
     <label>語釈のうしろに出すタグ</label>
     <div class="checks" id="sTags"></div>
     <p class="note">設定はこのブラウザに保存されます。</p>
@@ -312,7 +343,7 @@ const COLORS = [
   ['yoru', '夜の青', ['#0b111d','#162033','#dfe6f2','#8e9bb3','#33415e','#ff8a7a','#5d5520','dark']],
   ['kuro', '黒地に白', ['#000000','#0b0b0b','#ffffff','#d0d0d0','#777777','#ffd400','#5a4a00','dark']]];
 const TAGK = [[5, 'ジャンル'], [6, 'ことばのタイプ'], [7, '元の言語'], [8, '年代の目安'], [9, '今の使われ方']];
-const DEF = {cols: '2', fs: 15, hs: 1.15, bf: 'shippori', hf: 'zenantique', cs: 'auto', tags: []};
+const DEF = {dir: 'v', cols: '2', fs: 15, hs: 1.15, bf: 'shippori', hf: 'zenantique', cs: 'auto', tags: []};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -390,21 +421,39 @@ function aboutHTML() {
    '<dt>収録語数</dt><dd>' + work.length + '語</dd>' +
    '<dt>本文について</dt><dd>文字を読み取った本文を、底本の画像と見くらべて整えました。旧字体・仮名づかい・句読点は、なるべく底本のままにしています。序の「偏端」「援助じ」「完璧なきを期す」などは底本の表記どおりです。</dd>' +
    '<dt>タグについて</dt><dd>ジャンル・ことばのタイプ・元の言語・年代の目安・今の使われ方は、このデジタル版で付けた目安で、底本にはありません。</dd>' +
-   '<dt>見かた</dt><dd>右から左へめくります。左端のツメで五十音の行へ、語をクリックするとことばカードが開きます。</dd></dl>';
+   '<dt>見かた</dt><dd>' + (cfg.dir === 'h' ? '上から下へ読みます。右端のツメで五十音の行へとびます。' : '右から左へめくります。紙面はマウスでつかんで横にずらせます。左端のツメで五十音の行へとびます。') + '語をクリックするとことばカードが開きます。設定の「組み方」で縦組みと横組みを切りかえられます。</dd>' +
+   (cfg.dir === 'h' ? '<dt>横組みについて</dt><dd>横組みはこのデジタル版で作ったもので、底本は縦組みです。奥付は昔の右横書き（右から左へ読む）にしています。</dd>' : '') + '</dl>';
 }
 function mkSpecial(kind, W, H) {
   const pg = mkPage(W, H, 1), body = pg.querySelector('.body');
   pg.classList.add('special');
   const d = document.createElement('div');
-  if (kind === 'tobira') { d.className = 'tobira'; const w = '<svg viewBox="0 0 120 8" preserveAspectRatio="none"><path d="' + Array.from({length: 12}, (_, i) => (i ? '' : 'M0 4 ') + 'q2.5 -4 5 0 t5 0').join(' ') + '" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
-    d.innerHTML = '<div class="tbf"><i class="dia d1"></i><i class="dia d2"></i><i class="dia d3"></i><i class="dia d4"></i>' +
-      '<div class="semi st"><span class="small rtl">新らしい言葉は</span></div><div class="tbar b1"></div><div class="big"><span class="rtl">何んでもわかる</span></div><div class="tbar b2"></div>' +
-      '<div class="semi sb"><span class="small rtl">新語研究會編</span></div><div class="pub">' + w + '<span class="rtl">ヤナセ書院</span>' + w + '</div></div>'; }
-  if (kind === 'jo') { d.className = 'sbody jo'; d.innerHTML = '<h2>序</h2>' + JO.map((t, i) => '<p' + (i ? '' : ' class="first"') + '>' + t + '</p>').join('') + '<p class="sig">編者識</p>'; }
+  if (kind === 'tobira') { d.className = 'tobira'; d.innerHTML = tobiraHTML(); }
+  if (kind === 'jo') { d.className = 'sbody jo'; d.innerHTML = '<h2>序</h2>' + joHTML(); }
   if (kind === 'ok') { d.className = 'sbody okp'; d.innerHTML = OKU; }
   if (kind === 'about') { d.className = 'about'; d.innerHTML = aboutHTML(); }
   body.replaceWith(d);
   return pg;
+}
+const joHTML = () => JO.map((t, i) => '<p' + (i ? '' : ' class="first"') + '>' + t + '</p>').join('') + '<p class="sig">編者識</p>';
+function tobiraHTML() { const w = '<svg viewBox="0 0 120 8" preserveAspectRatio="none"><path d="' + Array.from({length: 12}, (_, i) => (i ? '' : 'M0 4 ') + 'q2.5 -4 5 0 t5 0').join(' ') + '" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+    return '<div class="tbf"><i class="dia d1"></i><i class="dia d2"></i><i class="dia d3"></i><i class="dia d4"></i>' +
+      '<div class="semi st"><span class="small rtl">新らしい言葉は</span></div><div class="tbar b1"></div><div class="big"><span class="rtl">何んでもわかる</span></div><div class="tbar b2"></div>' +
+      '<div class="semi sb"><span class="small rtl">新語研究會編</span></div><div class="pub">' + w + '<span class="rtl">ヤナセ書院</span>' + w + '</div></div>';
+}
+function ySec(kind) {
+  const d = document.createElement('section'); d.className = 'ysec y' + kind;
+  if (kind === 'tob') d.innerHTML = '<div class="tobira">' + tobiraHTML() + '</div>';
+  if (kind === 'jo') d.innerHTML = '<h2>序</h2>' + joHTML();
+  if (kind === 'ok') d.innerHTML = OKU.replace('class="okbox"', 'class="okbox r2l"');
+  if (kind === 'ab') d.innerHTML = '<div class="about yab">' + aboutHTML() + '</div>';
+  return d;
+}
+function fitYoko() {
+  for (const d of document.querySelectorAll('.yok')) {
+    const t = d.querySelector('.okbox'); let k = 1; d.style.fontSize = '';
+    while (k > 0.45 && (t.scrollWidth > d.clientWidth || t.querySelector(".tbl").scrollWidth > t.querySelector(".tbl").clientWidth + 1)) { k -= 0.04; d.style.fontSize = k.toFixed(2) + 'em'; }
+  }
 }
 function fitSpecial() {
   for (const d of document.querySelectorAll('.sbody')) {
@@ -456,8 +505,11 @@ function typeset(keepId) {
     const mb = mp.querySelector('.body');
     list = visible(); els = new Map(); pageOf = new Map();
     const frag = document.createDocumentFragment(), queue = [];
+    const kOf = new Map(); { let c = 'ア'; for (const r of work) { c = initKana(r.f[0]) || c; kOf.set(r, c); } }
+    const full = !$('fg').value && !$('ft').value && !$('fn').value && !(EDIT && $('fm').value);
+    if (cfg.dir === 'h') { buildYoko(keepId, kOf, full); return; }
     let lastK = null;
-    for (const r of list) { const k = initKana(r.f[0]); if (k && k !== lastK) { const d = document.createElement('div'); d.className = 'kh'; d.innerHTML = '<span>' + k + '</span>'; queue.push(d); lastK = k; } queue.push(mkEntry(r)); }
+    for (const r of list) { const k = kOf.get(r); if (k && k !== lastK) { const d = document.createElement('div'); d.className = 'kh'; d.innerHTML = '<span>' + k + '</span>'; queue.push(d); lastK = k; } queue.push(mkEntry(r)); }
     let cur = [], est = 0, pno = 0;
     const over = () => mb.scrollHeight > mb.clientHeight + 1 || mb.scrollWidth > mb.clientWidth + 1;
     const flush = () => {
@@ -483,7 +535,6 @@ function typeset(keepId) {
     }
     if (cur.length) flush();
     if (!list.length) { const d = document.createElement('p'); d.className = 'empty'; d.textContent = 'この条件に合う語はありません'; frag.appendChild(d); }
-    const full = !$('fg').value && !$('ft').value && !$('fn').value && !(EDIT && $('fm').value);
     if (full && list.length) { frag.insertBefore(mkSpecial('jo', W, H), frag.firstChild); frag.insertBefore(mkSpecial('tobira', W, H), frag.firstChild); frag.appendChild(mkSpecial('ok', W, H)); frag.appendChild(mkSpecial('about', W, H)); }
     book.replaceChildren(frag); meas.replaceChildren(); fitSpecial();
     updateStat(); buildKana(); runSearch(false);
@@ -494,7 +545,37 @@ function typeset(keepId) {
     setTimeout(checkOverflow, 400); setTimeout(checkOverflow, 2000);
   }, 0));
 }
+let yIdx = null, lastW = innerWidth;
+function buildYoko(keepId, kOf, full) {
+  const book = $('book'), sheet = document.createElement('div'); sheet.className = 'ysheet';
+  $('meas').replaceChildren();
+  if (full && list.length) sheet.append(ySec('tob'), ySec('jo'));
+  let grp = null, lastK = null;
+  for (const r of list) {
+    const k = kOf.get(r);
+    if (k !== lastK) { grp = document.createElement('section'); grp.className = 'ygrp'; grp.innerHTML = '<h2 class="ykh"><span>' + k + '</span></h2>'; sheet.appendChild(grp); lastK = k; }
+    const e = mkEntry(r); els.set(r.id, e); grp.appendChild(e);
+  }
+  if (!list.length) { const d = document.createElement('p'); d.className = 'empty'; d.textContent = 'この条件に合う語はありません'; sheet.appendChild(d); }
+  if (full && list.length) sheet.append(ySec('ok'), ySec('ab'));
+  book.replaceChildren(sheet); fitYoko(); yIdx = null; lastW = innerWidth;
+  updateStat(); buildKana(); runSearch(false);
+  $('busy').classList.remove('on');
+  if (keepId && els.has(keepId) && !(full && keepId === list[0].id)) jump(keepId, false); else book.scrollTop = 0;
+  markRow();
+}
+function yIndex() {
+  if (!yIdx) yIdx = list.map(r => { const e = els.get(r.id); return {id: r.id, t: e.offsetTop, b: e.offsetTop + e.offsetHeight}; });
+  return yIdx;
+}
+function yHead() { const h = document.querySelector('.ykh'); return h ? h.offsetHeight : 0; }
+function yFirst() {
+  const book = $('book'), ix = yIndex(), top = book.scrollTop + yHead() + 2;
+  let lo = 0, hi = ix.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ix[m].b <= top) lo = m + 1; else hi = m; }
+  return lo;
+}
 function currentId() {
+  if (cfg.dir === 'h') { const ix = yIndex(); const k = yFirst(); return ix[k] ? ix[k].id : null; }
   const book = $('book'), br = book.getBoundingClientRect(), cx = br.left + br.width / 2;
   let best = null, bd = 1e9;
   for (const pg of book.querySelectorAll('.page')) { const r = pg.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - cx); if (d < bd) { bd = d; best = pg; } }
@@ -502,16 +583,25 @@ function currentId() {
 }
 let lastFix = 0, fixCount = 0;
 function checkOverflow() {
-  if ($('busy').classList.contains('on')) return;
+  if (cfg.dir === 'h' || $('busy').classList.contains('on')) return;
   const bad = [...document.querySelectorAll('#book .page:not(.special) .body')].some(b => b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1);
   if (bad && performance.now() - lastFix > 1500 && fixCount < 3) { lastFix = performance.now(); fixCount++; setTimeout(() => fixCount = Math.max(0, fixCount - 1), 60000); typeset(edId || cardId || currentId()); }
 }
-if (document.fonts) { let ft; document.fonts.addEventListener('loadingdone', () => { clearTimeout(ft); ft = setTimeout(checkOverflow, 300); }); }
+if (document.fonts) { let ft; document.fonts.addEventListener('loadingdone', () => { yIdx = null; if (cfg.dir === 'h') fitYoko(); clearTimeout(ft); ft = setTimeout(checkOverflow, 300); }); }
 function updateStat() {
   const m = work.filter(isMod).length + [...base.keys()].filter(id => !work.some(r => r.id === id)).length;
   $('stat').textContent = '表示 ' + list.length + '語／全' + work.length + '語' + (EDIT ? '・修正 ' + m : '');
 }
-function jump(id, smooth = true) {
+function jump(id, smooth = true, top = false) {
+  if (cfg.dir === 'h') {
+    const el = els.get(id), b = $('book'); if (!el) return;
+    let y;
+    if (top) { const g = el.closest('.ygrp'); y = g && g.querySelector('.e') === el ? g.offsetTop : el.offsetTop - yHead() - 6; }
+    else y = el.offsetTop - (b.clientHeight - el.offsetHeight) / 2;
+    b.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    return Math.max(0, Math.min(y, b.scrollHeight - b.clientHeight));
+  }
   const pg = pageOf.get(id), el = els.get(id);
   if (!pg) return;
   pg.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', inline: 'center', block: 'nearest'});
@@ -530,11 +620,19 @@ function buildKana() {
   for (let x = 0; x < KANA.length; x++) {
     const k = KANA[x][0], b = bs[x]; b.onclick = null; b.disabled = false;
     let hit = -1; for (let j = from; j < list.length; j++) if (rowOf(list[j].f[0]) === k) { hit = j; break; }
-    if (hit < 0) b.disabled = true; else { from = hit; const id = list[hit].id; b.onclick = () => { pin = {k, pg: pageOf.get(id)}; jump(id); setTimeout(markRow, 50); }; }
+    if (hit < 0) b.disabled = true; else { from = hit; const id = list[hit].id; b.onclick = () => { if (cfg.dir === 'h') { pin = {k, y: jump(id, true, true)}; } else { pin = {k, pg: pageOf.get(id)}; jump(id); } setTimeout(markRow, 50); }; }
   }
   markRow();
 }
 function markRow() {
+  if (cfg.dir === 'h') {
+    const book = $('book'), ix = yIndex(), cnt = {}, bot = book.scrollTop + book.clientHeight;
+    const k0 = yFirst(); let main = null;
+    for (let k = k0; k < ix.length && ix[k].t < bot; k++) { const r = rowById.get(ix[k].id); if (main === null) main = r; cnt[r] = 1; }
+    if (pin && pin.y !== undefined && Math.abs(book.scrollTop - pin.y) < 3) main = pin.k;
+    for (const b of $('tsume').children) { b.classList.toggle('on', b.textContent in cnt); b.classList.toggle('cur', b.textContent === main); }
+    return;
+  }
   const book = $('book'), br = book.getBoundingClientRect(), cx = br.left + br.width / 2;
   let best = null, bd = 1e9;
   for (const pg of book.querySelectorAll('.page')) { const r = pg.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - cx); if (d < bd) { bd = d; best = pg; } }
@@ -679,7 +777,7 @@ $('file').onchange = () => {
 {
   const bk = $('book'); let dn = null, moved = false, vx = 0, lt = 0, lx = 0, raf = 0, block = false;
   bk.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || cfg.dir === 'h') return;
     cancelAnimationFrame(raf); dn = {x: e.clientX, s: bk.scrollLeft}; moved = false; vx = 0; lx = e.clientX; lt = performance.now();
   });
   addEventListener('pointermove', e => {
@@ -697,10 +795,11 @@ $('file').onchange = () => {
   });
   bk.addEventListener('click', e => { if (block) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
-$('book').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('book').scrollBy({left: -e.deltaY}); e.preventDefault(); } }, {passive: false});
+$('book').addEventListener('wheel', e => { if (cfg.dir === 'h') return; if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('book').scrollBy({left: -e.deltaY}); e.preventDefault(); } }, {passive: false});
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select')) return;
-  if ($('cardw').classList.contains('open') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { cardMove(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault(); return; }
+  if ($('cardw').classList.contains('open') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { cardMove((e.key === 'ArrowLeft') === (cfg.dir !== 'h') ? 1 : -1); e.preventDefault(); return; }
+  if (cfg.dir === 'h') { if (e.key === 'Escape') { $('ed').classList.remove('open'); $('set').classList.remove('open'); $('dlg').classList.remove('open'); $('cardw').classList.remove('open'); cardId = null; } if (e.key === '/') { e.preventDefault(); $('q').focus(); } return; }
   const w = pageSize().W + 18;
   if (e.key === 'ArrowLeft') { $('book').scrollBy({left: -w, behavior: 'smooth'}); e.preventDefault(); }
   if (e.key === 'ArrowRight') { $('book').scrollBy({left: w, behavior: 'smooth'}); e.preventDefault(); }
@@ -731,7 +830,7 @@ function applyLook(retype = true) {
   ['--bg', '--paper', '--ink', '--sub', '--rule', '--shu', '--hit'].forEach((v, i) => c ? st.setProperty(v, c[i]) : st.removeProperty(v));
   st.colorScheme = c ? c[7] : '';
   syncSet();
-  if (retype) Promise.all([needFont(cfg.bf), needFont(cfg.hf)]).then(() => typeset(edId || cardId));
+  if (retype) { const keep = edId || cardId || currentId(); Promise.all([needFont(cfg.bf), needFont(cfg.hf)]).then(() => typeset(keep)); }
 }
 $('sBf').innerHTML = $('sHf').innerHTML = FONTS.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + '</option>').join('');
 $('sCs').innerHTML = COLORS.map(c => {
@@ -741,7 +840,10 @@ $('sCs').innerHTML = COLORS.map(c => {
 $('sTags').innerHTML = TAGK.map(([i, n]) => '<label><input type="checkbox" value="' + i + '">' + n + '</label>').join('');
 function syncSet() {
   $('sBf').value = cfg.bf; $('sHf').value = cfg.hf; $('sFs').value = cfg.fs; $('sHs').value = cfg.hs; $('sCols').value = cfg.cols;
-  const narrow = innerWidth < 600; $('sCols').disabled = narrow; $('colsNote').hidden = !narrow; if (narrow) $('sCols').value = '1';
+  $('sDir').value = cfg.dir;
+  const narrow = innerWidth < 600, yk = cfg.dir === 'h'; $('sCols').disabled = narrow || yk; $('colsNote').hidden = !(narrow || yk);
+  $('colsNote').textContent = yk ? '横組みでは段組みなしで、上から下へつづけて読みます。' : 'スマホなど幅のせまい画面では一段だけになります。';
+  if (narrow && !yk) $('sCols').value = '1';
   $('oFs').textContent = cfg.fs + 'px'; $('oHs').textContent = (+cfg.hs).toFixed(2) + '倍';
   for (const b of $('sCs').children) b.classList.toggle('on', b.dataset.c === cfg.cs);
   for (const c of $('sTags').querySelectorAll('input')) c.checked = cfg.tags.includes(+c.value);
@@ -752,9 +854,11 @@ $('sHf').onchange = () => { cfg.hf = $('sHf').value; later(); };
 $('sFs').oninput = () => { cfg.fs = +$('sFs').value; $('oFs').textContent = cfg.fs + 'px'; later(); };
 $('sHs').oninput = () => { cfg.hs = +$('sHs').value; $('oHs').textContent = cfg.hs.toFixed(2) + '倍'; document.documentElement.style.setProperty('--hs', cfg.hs); later(); };
 $('sCols').onchange = () => { cfg.cols = $('sCols').value; later(); };
+$('sDir').onchange = () => { const keep = edId || cardId || currentId(); cfg.dir = $('sDir').value; saveCfg(); setMode(); syncSet(); typeset(keep); };
+function setMode() { document.body.classList.toggle('yoko', cfg.dir === 'h'); $('book').setAttribute('aria-label', cfg.dir === 'h' ? '本文' : '紙面'); }
 $('sCs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cfg.cs = b.dataset.c; saveCfg(); applyLook(false); };
 $('sTags').onchange = () => { cfg.tags = [...$('sTags').querySelectorAll('input:checked')].map(c => +c.value); later(); };
-$('setReset').onclick = () => { cfg = JSON.parse(JSON.stringify(DEF)); saveCfg(); applyLook(); };
+$('setReset').onclick = () => { cfg = JSON.parse(JSON.stringify(DEF)); saveCfg(); setMode(); applyLook(); };
 $('bSet').onclick = () => { $('ed').classList.remove('open'); syncSet(); $('set').classList.toggle('open'); };
 $('setClose').onclick = $('setOk').onclick = () => $('set').classList.remove('open');
 
@@ -772,7 +876,7 @@ function openCard(id) {
   while (s > 11 && (c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1)) { s -= 1; c.style.fontSize = s + 'px'; }
   c.classList.remove('fitting');
   const cs = c.querySelector('.cs'); let k = 0.58; cs.style.fontSize = k + 'em';
-  while (k > 0.3 && cs.scrollHeight > cs.clientHeight + 1) { k -= 0.02; cs.style.fontSize = k + 'em'; }
+  while (k > 0.3 && (cs.scrollHeight > cs.clientHeight + 1 || cs.scrollWidth > cs.clientWidth + 1)) { k -= 0.02; cs.style.fontSize = k + 'em'; }
 }
 function cardMove(d) { const k = list.findIndex(x => x.id === cardId); const r = list[k + d]; if (r) { openCard(r.id); jump(r.id, false); } }
 $('cPrev').onclick = () => cardMove(-1); $('cNext').onclick = () => cardMove(1);
@@ -786,6 +890,42 @@ const PUNC = new Set('、。，．');
 const NOSTART = new Set('、。，．）」』］】〕ーっゃゅょァィゥェォッャュョ・：；！？');
 const isAscii = ch => ch.charCodeAt(0) < 0x2000 && !ROT.has(ch);
 function tokens(t) { const out = []; let run = ''; for (const ch of t) { if (isAscii(ch)) run += ch; else { if (run) { out.push(run); run = ''; } out.push(ch); } } if (run) out.push(run); return out; }
+/* 横書きカードを描く */
+function drawCardH(x, o) {
+  const {W, H, S, pt, pr, pb, pl, hfam, bfam, hs, ink, sub, rule, f, tags, cred, cr, crr, ccs} = o;
+  const XL = pl, XR = W - pr, Y0 = pt, YB = H - pb;
+  const segs = [
+    {t: f[0], fam: hfam, w: 700, k: hs * 1.22, lh: 1.25, col: ink, gap: .35},
+    {t: f[1], fam: bfam, w: 400, k: 1, lh: 1.8, col: ink, gap: .5}];
+  if (tags) segs.push({t: '〔' + tags + '〕', fam: bfam, w: 400, k: .62, lh: 1.8, col: sub, gap: 0});
+  function lay(F, draw, y0 = Y0) {
+    let y = y0, last = 0;
+    for (const g of segs) {
+      const size = F * g.k, adv = size * g.lh;
+      x.font = g.w + ' ' + size + 'px ' + g.fam; x.fillStyle = g.col; x.textAlign = 'left'; x.textBaseline = 'middle';
+      let lx = XL, cy = y + adv / 2;
+      const put = (tk, w) => { if (draw) x.fillText(tk, lx, cy); lx += w; };
+      for (const tk of tokens(g.t)) {
+        const w = x.measureText(tk).width;
+        if (tk.length > 1 && w > XR - XL) { for (const ch of tk) { const cw = x.measureText(ch).width; if (lx + cw > XR + 1 && lx > XL) { cy += adv; lx = XL; } put(ch, cw); } continue; }
+        if (lx + w > XR + 1 && lx > XL && !(NOSTART.has(tk) && lx + w <= XR + size)) { cy += adv; lx = XL; }
+        put(tk, w);
+      }
+      y = cy + adv / 2 + g.gap * size; last = g.gap * size;
+    }
+    return y - last;
+  }
+  let F = 30 * S; while (F > 10 * S && lay(F, false) > YB) F -= S / 2;
+  const used = lay(F, false) - Y0;
+  lay(F, true, Y0 + Math.max(0, (YB - Y0 - used) / 2));
+  // 出典（下に横書き）
+  let csz = parseFloat(ccs.fontSize) * S; const cxl = (crr.left - cr.left) * S, cw = crr.width * S, ly = (crr.top - cr.top) * S;
+  x.font = '400 ' + csz + 'px ' + bfam;
+  while (csz > 6 * S && x.measureText(cred).width > cw) { csz -= S * .25; x.font = '400 ' + csz + 'px ' + bfam; }
+  x.fillStyle = sub; x.textAlign = 'left'; x.textBaseline = 'middle';
+  x.fillText(cred, cxl, (crr.bottom - cr.top) * S - csz * .75);
+  x.strokeStyle = rule; x.lineWidth = S; x.beginPath(); x.moveTo(cxl, ly + S / 2); x.lineTo(cxl + cw, ly + S / 2); x.stroke();
+}
 async function saveCardPNG() {
   const r = work.find(x => x.id === cardId); if (!r) return;
   const msg = t => $('cMsg').textContent = t;
@@ -805,6 +945,8 @@ async function saveCardPNG() {
   x.strokeStyle = rule; x.lineWidth = S; x.strokeRect(S / 2, S / 2, W - S, H - S);
   x.strokeStyle = ink; x.strokeRect(6.5 * S, 6.5 * S, W - 13 * S, H - 13 * S);
   const pt = parseFloat(cs.paddingTop) * S, pr = parseFloat(cs.paddingRight) * S, pb = parseFloat(cs.paddingBottom) * S, pl = parseFloat(cs.paddingLeft) * S;
+  if (cfg.dir === 'h') { drawCardH(x, {W, H, S, pt, pr, pb, pl, hfam, bfam, hs, ink, sub, rule, f, tags, cred, cr, crr, ccs}); }
+  else {
   const X0 = W - pr, XL = pl, Y0 = pt, YB = H - pb;
   const segs = [
     {t: f[0], fam: hfam, w: 700, k: hs * 1.22, lh: 1.25, col: ink, gap: .6},
@@ -853,6 +995,7 @@ async function saveCardPNG() {
   }
   x.strokeStyle = rule; x.lineWidth = S; const lx = (crr.right - cr.left) * S - S / 2;
   x.beginPath(); x.moveTo(lx, cy0); x.lineTo(lx, (crr.bottom - cr.top) * S); x.stroke();
+  }
   const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
   const name = '新らしい言葉_' + (f[0] || 'card').replace(/[\\/:*?"<>|\s]/g, '') + '.png';
   if (dlNs) { try { await dlNs.save({filename: name, data: blob}); msg('保存しました'); } catch (e) { msg(e && e.code === 'declined' ? '保存をやめました' : '保存できませんでした'); } return; }
@@ -861,20 +1004,20 @@ async function saveCardPNG() {
 }
 
 
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => typeset(edId), 300); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cfg.dir === 'h') { if (innerWidth === lastW) { yIdx = null; return; } } typeset(edId || cardId || currentId()); }, 300); });
 
 /* ---------- 起動 ---------- */
 let dlNs = null;
 try { if (window.claude && claude.use) claude.use('downloads').then(d => { dlNs = d; }, () => {}); } catch (e) {}
-$('bMore').onclick = () => { document.querySelector('.bar').classList.toggle('open'); typeset(edId); };
-$('bQ').onclick = () => { const b = document.querySelector('.bar'); b.classList.toggle('sopen'); if (b.classList.contains('sopen')) setTimeout(() => $('q').focus(), 50); typeset(edId); };
+$('bMore').onclick = () => { document.querySelector('.bar').classList.toggle('open'); if (cfg.dir !== 'h') typeset(edId || currentId()); };
+$('bQ').onclick = () => { const b = document.querySelector('.bar'); b.classList.toggle('sopen'); if (b.classList.contains('sopen')) setTimeout(() => $('q').focus(), 50); if (cfg.dir !== 'h') typeset(edId || currentId()); };
 $('fg').insertAdjacentHTML('beforeend', GENRES.map(g => '<option>' + esc(g) + '</option>').join(''));
 $('ft').insertAdjacentHTML('beforeend', TYPES.map(g => '<option>' + esc(g) + '</option>').join(''));
 $('fn').insertAdjacentHTML('beforeend', NOWS.map(g => '<option>' + esc(g) + '</option>').join(''));
 loadCfg();
 if (!EDIT || !load()) fromRows(DATA);
 $('dl7').innerHTML = [...new Set(work.map(r => r.f[7]).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
-applyLook(false);
+setMode(); applyLook(false);
 Promise.all([needFont(cfg.bf), needFont(cfg.hf), document.fonts ? document.fonts.ready : 0]).then(() => typeset());
 }
 </script>
