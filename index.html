@@ -193,8 +193,7 @@ body.yoko #book{display:block;direction:ltr;overflow-x:hidden;overflow-y:auto;sc
 .yoko .t{margin:0 0 0 .3em}
 .yok{display:flex;justify-content:center;overflow:hidden}
 .okbox.r2l{writing-mode:horizontal-tb;height:auto;width:max-content;flex:none;max-width:none;padding:1.3em 1.6em;gap:.55em 0;line-height:1.5}
-.okbox.r2l,.okbox.r2l *{direction:rtl;unicode-bidi:bidi-override}
-.okbox.r2l .tcy{direction:ltr;unicode-bidi:isolate;text-combine-upright:none}
+.okbox.r2l .tcy{text-combine-upright:none}
 .okbox.r2l .fuk{margin:0;padding:.2em .7em;line-height:1.5}
 .okbox.r2l .ttl{margin:0}.okbox.r2l .wari{margin:0 .15em}
 .okbox.r2l .tbl{margin:0;padding:.5em .9em;gap:.2em 0;align-self:stretch}
@@ -422,7 +421,7 @@ function aboutHTML() {
    '<dt>本文について</dt><dd>文字を読み取った本文を、底本の画像と見くらべて整えました。旧字体・仮名づかい・句読点は、なるべく底本のままにしています。序の「偏端」「援助じ」「完璧なきを期す」などは底本の表記どおりです。</dd>' +
    '<dt>タグについて</dt><dd>ジャンル・ことばのタイプ・元の言語・年代の目安・今の使われ方は、このデジタル版で付けた目安で、底本にはありません。</dd>' +
    '<dt>見かた</dt><dd>' + (cfg.dir === 'h' ? '上から下へ読みます。右端のツメで五十音の行へとびます。' : '右から左へめくります。紙面はマウスでつかんで横にずらせます。左端のツメで五十音の行へとびます。') + '語をクリックするとことばカードが開きます。設定の「組み方」で縦組みと横組みを切りかえられます。</dd>' +
-   (cfg.dir === 'h' ? '<dt>横組みについて</dt><dd>横組みはこのデジタル版で作ったもので、底本は縦組みです。奥付は昔の右横書き（右から左へ読む）にしています。</dd>' : '') + '</dl>';
+   (cfg.dir === 'h' ? '<dt>横組みについて</dt><dd>横組みはこのデジタル版で作ったもので、底本は縦組みです。</dd>' : '') + '</dl>';
 }
 function mkSpecial(kind, W, H) {
   const pg = mkPage(W, H, 1), body = pg.querySelector('.body');
