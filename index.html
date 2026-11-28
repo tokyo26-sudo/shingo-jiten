@@ -140,6 +140,24 @@ body.view .edonly{display:none!important}
 .about h2{font:700 20px/1.3 var(--hf);margin:0 0 .8em}
 .about dt{font-weight:700;margin-top:.9em}.about dd{margin:.2em 0 0}
 .about a{color:var(--shu);overflow-wrap:anywhere}
+.tobira{writing-mode:horizontal-tb;height:100%;display:flex;align-items:center;justify-content:center}
+.tbf{position:relative;height:min(94%,calc((100% ) * 1));aspect-ratio:.55;max-width:100%;container-type:size;color:var(--ink);font-family:var(--bf)}
+.tbf::before{content:"";position:absolute;inset:0;border:1.9cqw dotted var(--ink)}
+.tbf::after{content:"";position:absolute;inset:3.2cqw;border:.35cqw dotted var(--ink)}
+.tbf .dia{position:absolute;width:4.6cqw;height:4.6cqw;background:var(--paper);display:grid;place-items:center;z-index:1}
+.tbf .dia::before{content:"";width:2.8cqw;height:2.8cqw;background:var(--ink);transform:rotate(45deg)}
+.tbf .d1{left:-1.4cqw;top:-1.4cqw}.tbf .d2{right:-1.4cqw;top:-1.4cqw}.tbf .d3{left:-1.4cqw;bottom:-1.4cqw}.tbf .d4{right:-1.4cqw;bottom:-1.4cqw}
+.rtl{direction:rtl;unicode-bidi:bidi-override;white-space:nowrap}
+.tbf .semi{position:absolute;left:2cqw;width:54cqw;border:.45cqw solid var(--ink);display:flex;justify-content:center}
+.tbf .st{top:16cqh;height:10.6cqh;border-bottom:0;border-radius:27cqw 27cqw 0 0;align-items:flex-end;padding-bottom:2.8cqh}
+.tbf .sb{top:34.6cqh;height:12cqh;border-top:0;border-radius:0 0 27cqw 27cqw;align-items:flex-start;padding-top:3.2cqh}
+.tbf .small{font-size:4.6cqw;letter-spacing:.35em;font-weight:700}
+.tbf .tbar{position:absolute;left:2cqw;width:54cqw;height:.9cqw;background:var(--ink)}
+.tbf .b1{top:26.6cqh}.tbf .b2{top:34.2cqh}
+.tbf .big{position:absolute;left:2cqw;width:54cqw;top:27.6cqh;height:6.6cqh;display:flex;align-items:center;justify-content:center;font-size:6.4cqw;letter-spacing:.12em;font-weight:700}
+.tbf .pub{position:absolute;left:47cqw;width:42cqw;top:80cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh}
+.tbf .pub svg{width:100%;height:2cqh;display:block}
+.tbf .pub span{font-size:6.6cqw;letter-spacing:.22em;font-weight:700}
 #busy{position:fixed;right:16px;bottom:16px;background:var(--bar);color:var(--barink);padding:6px 12px;border-radius:4px;font-size:13px;display:none;z-index:30}
 @media(max-width:600px){
 .bar{padding:6px 8px;gap:6px}.bar h1{font-size:16px;flex:1;margin:0}.bar h1 small{display:none}
@@ -362,6 +380,10 @@ function mkSpecial(kind, W, H) {
   const pg = mkPage(W, H, 1), body = pg.querySelector('.body');
   pg.classList.add('special');
   const d = document.createElement('div');
+  if (kind === 'tobira') { d.className = 'tobira'; const w = '<svg viewBox="0 0 120 8" preserveAspectRatio="none"><path d="' + Array.from({length: 12}, (_, i) => (i ? '' : 'M0 4 ') + 'q2.5 -4 5 0 t5 0').join(' ') + '" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+    d.innerHTML = '<div class="tbf"><i class="dia d1"></i><i class="dia d2"></i><i class="dia d3"></i><i class="dia d4"></i>' +
+      '<div class="semi st"><span class="small rtl">新らしい言葉は</span></div><div class="tbar b1"></div><div class="big"><span class="rtl">何んでもわかる</span></div><div class="tbar b2"></div>' +
+      '<div class="semi sb"><span class="small rtl">新語研究會編</span></div><div class="pub">' + w + '<span class="rtl">ヤナセ書院</span>' + w + '</div></div>'; }
   if (kind === 'jo') { d.className = 'sbody jo'; d.innerHTML = '<h2>序</h2>' + JO.map((t, i) => '<p' + (i ? '' : ' class="first"') + '>' + t + '</p>').join('') + '<p class="sig">編者識</p>'; }
   if (kind === 'ok') { d.className = 'sbody okp'; d.innerHTML = OKU; }
   if (kind === 'about') { d.className = 'about'; d.innerHTML = aboutHTML(); }
@@ -436,7 +458,7 @@ function typeset(keepId) {
     if (cur.length) flush();
     if (!list.length) { const d = document.createElement('p'); d.className = 'empty'; d.textContent = 'この条件に合う語はありません'; frag.appendChild(d); }
     const full = !$('fg').value && !$('ft').value && !$('fn').value && !(EDIT && $('fm').value);
-    if (full && list.length) { frag.insertBefore(mkSpecial('jo', W, H), frag.firstChild); frag.appendChild(mkSpecial('ok', W, H)); frag.appendChild(mkSpecial('about', W, H)); }
+    if (full && list.length) { frag.insertBefore(mkSpecial('jo', W, H), frag.firstChild); frag.insertBefore(mkSpecial('tobira', W, H), frag.firstChild); frag.appendChild(mkSpecial('ok', W, H)); frag.appendChild(mkSpecial('about', W, H)); }
     book.replaceChildren(frag); meas.replaceChildren(); fitSpecial();
     updateStat(); buildKana(); runSearch(false);
     $('busy').style.display = 'none';
